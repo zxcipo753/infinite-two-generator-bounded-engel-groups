@@ -1,0 +1,32 @@
+{
+  "title": "Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>For n<sub>⋆</sub> = 2<sup>10<sup>36</sup></sup> and every prime p &gt; 2<sup>n<sub>⋆</sub></sup>, we construct an infinite two-generator n<sub>⋆</sub>-Engel group of exponent p with infinitely many conjugacy classes of elements of order p and an infinite finitely generated simple section, and we construct a torsion-free two-generator n<sub>⋆</sub>-Engel group that is not locally nilpotent. This answers Plotkin’s Question 14.70 in the <em>Kourovka Notebook</em>. We take successive small cancellation quotients, imposing finite nilpotent images on subgroups generated far along a commutator orbit. A bound on successive reversals of translation axes allows one Engel index to work at every stage. The geometric input comes from Coulon’s published work of 2014 and 2016. Appendix A proves the numerical bounds needed for the explicit index. The proof uses no unrefereed results from 2025 or 2026.</p><p>The companion script verify.py checks finite examples, algebraic identities and numerical inequalities.</p>",
+  "keywords": [
+    "Engel groups",
+    "local nilpotence",
+    "groups of prime exponent",
+    "geometric small cancellation",
+    "Kourovka Notebook 14.70"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/infinite-two-generator-bounded-engel-groups",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
