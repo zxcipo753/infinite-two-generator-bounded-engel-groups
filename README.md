@@ -8,6 +8,8 @@ Qian Peng and Peiwei Wu · December 29, 2026
 
 Plotkin’s [Problem 14.70 in the Kourovka Notebook](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=82) asks whether a finitely generated group can satisfy a fixed Engel identity and fail to be nilpotent.
 
+In a [2018 Amitsur Symposium abstract](https://mathematics.huji.ac.il/event/amitsur-symposium-elyiahu-rips-free-engel-groups-joint-work-arye-juhasz), Rips announced joint work with Juhász asserting that free $n$-Engel groups of rank at least two are not locally nilpotent for $n\ge 20$. Section 1.2 discusses the earlier reports and subsequent work. The construction here also imposes prime exponent while keeping one Engel index across all sufficiently large primes.
+
 Set $n_\star=2^{10^{36}}$. For each prime $p>2^{n_\star}$ the paper constructs an infinite two-generator $n_\star$-Engel group of exponent $p$. The group has infinitely many conjugacy classes of elements of order $p$. Its finite residual has an infinite finitely generated simple quotient. The paper also constructs a torsion-free two-generator group satisfying the same law that is not locally nilpotent.
 
 The two-generator assertion applies to the original groups. The proof leaves the number of generators of the simple section and the least possible Engel index open. It makes no claim of finite presentability.

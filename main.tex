@@ -34,11 +34,11 @@
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\dist}{dist}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\textup{doi:\nolinkurl{#1}}}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:#1}}}
 
 \title{Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
@@ -97,6 +97,12 @@ B.~I.~Plotkin's Problem~14.70 in the \emph{Kourovka Notebook}
 \cite{plotkin} affirmatively. The problem asks whether there exist
 non-nilpotent finitely generated \(n\)-Engel groups. In particular, the
 assertion that every bounded Engel group is locally nilpotent is false.
+
+Rips and Juh\'asz announced such examples among free \(n\)-Engel groups
+for \(n\ge20\) \cite{rips18}. Infinitude of the free \(n\)-Engel group
+of rank two alone does not imply that it remains infinite after one
+imposes the law \(w^p=1\). Theorem~\ref{thm:main} establishes this
+for every sufficiently large prime \(p\) at a single, much larger index.
 
 The generator count is minimal, since every cyclic group is abelian. No assertion is made
 about the least failing Engel index. The proof gives smaller fixed integers \(n < n_{\star}\)
@@ -182,12 +188,29 @@ finite quotients cannot witness the infinitude we seek. The infinite
 quotients in this proof have a geometric action at each finite stage.
 We deduce the common Engel identity in the direct limit.
 
-The comment on Problem~14.70 points to lectures by E.~Rips on constructing
-examples for large \(n\). His 2014 lecture on joint work with A.~Juh\'asz
-\cite{rips} describes a generalized small cancellation approach. We use
-Coulon's cone theorem \cite{c14}. The construction requires a family of
+In 2012 Plotkin \cite[p.~F]{plotkin12} reported that a solution for
+sufficiently large \(n\) followed from a course of lectures by E.~Rips
+and that Rips and A.~Juh\'asz were preparing an account.
+The comment on Problem~14.70 \cite{plotkin} also mentions Rips's lectures.
+In 2014 Navas \cite[p.~865]{navas} discussed whether every finitely
+generated torsion-free \(n\)-Engel group is locally nilpotent. He
+reported that Juh\'asz and Rips had announced a negative answer for
+large \(n\).
+
+Rips's 2014 lecture \cite{rips} described a generalized small cancellation
+approach. His 2018 Amitsur Symposium abstract \cite{rips18}, on joint work
+with Juh\'asz, explicitly announced that for every \(n\ge20\) the free
+\(n\)-Engel group of rank at least two is not locally nilpotent.
+In 2025 Atkarskaya \cite{atkarskaya} described continuing work on the
+large-index problem. These accounts do not give a complete written proof
+of the announced result.
+
+Our construction uses Coulon's cone theorem \cite{c14}. To impose
+prime exponent as well, we need a family of
 subgroups with finite noncyclic images and a uniform analysis of the
-two-variable word under the corresponding fillings.
+two-variable word under the corresponding fillings. The torsion-free
+example then follows from the uniformity in \(p\) by the reduced product
+in Section~11.2.
 
 For the idea of remembering the action of a normalizer on a finite
 subgroup, compare Coulon \cite[Proposition~4.40 and Remark~4.41]{even}.
@@ -220,11 +243,11 @@ theorems for cyclic kernels alone do not cover the pair subgroups used here.
 \subsection{Cone theorem used here}
 
 We use Coulon \cite{c14}, with numbering as in the author's text
-\arxiv{1302.6933v2}. The relevant statements are Lemma~2.21,
-Corollaries~3.12--3.13, Proposition~3.15, Lemmas~5.7--5.8,
-Propositions~6.4 and~6.7, and Theorem~6.11. The general theorem in
-Section~6.1 of that paper has no torsion-free hypothesis. Such a
-hypothesis occurs in the application to Burnside groups.
+\arxiv{1302.6933v2}. The general theorem in Section~6.1 of that paper
+(Theorem~6.11) has no torsion-free hypothesis. Such a hypothesis occurs
+in the application to Burnside groups. For the geometry of the pieces
+and the quotient we also use Lemma~2.21, Corollaries~3.12--3.13,
+Propositions~3.14--3.15, Lemmas~5.7--5.8 and Proposition~6.7.
 
 Write \((x\mid y)_o = (d(o,x)+d(o,y)-d(x,y))/2\). Use the hyperbolicity convention \((x\mid
 y)_o \ge \min ((x\mid z)_o,(y\mid z)_o)-\delta\). A set \(C\) is \(\alpha\)-quasiconvex if
@@ -234,7 +257,9 @@ at most ambient distances plus \(8\delta\).
 
 These results give the following assertions with absolute constants. We separate the allowed
 input hyperbolicity and overlap, the lower bound on the radius, and the output hyperbolicity
-\(D\). The numerical choices here, including \(D = 10^8\), are justified in Appendix~A.
+\(D\). For the explicit bounds, including \(D=10^8\), Appendix~A replaces
+the appeal to Proposition~5.27 in the proof of Proposition~6.4 by a
+finite comparison and then applies the rotation family theorem directly.
 
 \begin{theorem}[Cone quotient, after Coulon]\label{thm:cone}
 Let \(G\) act properly and cocompactly by isometries on a proper geodesic
@@ -290,9 +315,11 @@ are loxodromic. The stabilizer of the unordered pair of endpoints of a loxodromi
 maximal elementary subgroup \(E(g)\), and two loxodromics sharing an endpoint have the same
 unordered endpoints.
 
-These facts also follow from the elementary subgroup results of Coulon
-\cite{c16}. In the author's text \arxiv{1311.0855v1}, see in particular
-Section~3, Propositions~3.21 and~3.27, and Corollary~3.28.
+These facts also follow from Coulon \cite{c16}, Propositions~3.21
+and~3.27 and Corollary~3.28 (in print, Propositions~3.22 and~3.29
+and Corollary~3.30). Throughout, we give the numbering of the author's
+text \arxiv{1311.0855v1} for this paper, with the journal numbering
+in parentheses.
 
 Once all torsion is known to have odd order, an elementary subgroup is finite or
 finite-by-infinite-cyclic, since a lift of a reflection of the infinite dihedral quotient
@@ -616,8 +643,9 @@ proves the assertion.
 \end{proof}
 
 We will use the following form. Set \(\nu = c+1\). This gives a uniform upper bound on
-Coulon's invariant of Definition~3.38 of \cite{c16}. We spell out also the case of a
-loxodromic test element, as in his Proposition~3.39. If \(h\) is loxodromic and the conjugates
+Coulon's invariant in \cite[Definition~3.38]{c16} (Definition~3.40 in print).
+We spell out also the case of a loxodromic test element, as in his
+Proposition~3.39 (Proposition~3.41 in print). If \(h\) is loxodromic and the conjugates
 indexed by \(0,\ldots,\nu\) generate an elementary subgroup, then \(g\) and \(h\) generate an
 elementary subgroup. If \(g\) is torsion its conjugates generate a finite subgroup, so this
 follows from the assertion. If \(g\) is loxodromic, already \(g\) and \(g^h\) in an elementary
@@ -947,7 +975,8 @@ whenever \(S\) generates a non-elementary subgroup. Then at any scale \(d \ge 0\
 corresponding bound is \(B(d)\) from Section~2.2.
 \end{proposition}
 \begin{proof}
-The conjugated-commutator argument is related to Coulon's Proposition~3.41 in \cite{c16}. Here
+The conjugated-commutator argument is related to Coulon's
+Proposition~3.41 in \cite{c16} (Proposition~3.44 in print). Here
 we give a bound for any set of small movers and track uniformity with respect to \(p\).
 Suppose two points moved at most \(d\) by \(S\) bound a segment \(\gamma\) of length \(\ell >
 B(d)\), parametrized from \(0\) to \(\ell\).
@@ -1528,8 +1557,8 @@ The union is \(100D\)-quasiconvex. Indeed a chord with ends on two such lines st
 the lines and a joining line between ideal ends, by a thin quadrilateral with two ideal
 vertices (or by taking limits of finite quadrilaterals). Together with \(d(z,[x,y]) \le (x\mid
 y)_z+4D\) this gives the assertion with room to spare. Thus \(Y_E\) is strongly quasiconvex by
-the thickening lemma in Section~2.1. It contains an axis for every loxodromic in \(E\), as the
-two endpoints of that element are in the limit set.
+Coulon's thickening lemma \cite[Lemma~2.21]{c14}. It contains an axis for every loxodromic
+in \(E\), as the two endpoints of that element are in the limit set.
 
 For a pair group the developed tree and this set are at Hausdorff distance at most
 \(10^5\rho\). Here is a verification. The orbit under \(H\) of \(x\) meets every long edge at
@@ -2269,9 +2298,14 @@ Here \(\Delta\) denotes the supremum of the intersection diameters
 in Theorem~\ref{thm:cone}. The choice of the remaining parameters when
 one uses only existence of the cone constants is given in Section~2.3.
 
-The nonquantitative local approximation in Proposition~5.27 can be replaced here by a finite
-construction. Only six distances have to be compared at a time. We use the cone metric, the
-rotation family results and the quantitative local-to-global theorem of that paper.
+The proof of Proposition~6.4 in \cite[p.~47 of the author's text]{c14}
+asks for \((1+1/\sinh\rho_0)/24\le 1/50\), although the left side exceeds
+\(1/24\) for every \(\rho_0>0\). We avoid this choice and replace the use
+of Proposition~5.27 there by a direct comparison of the six distances
+among four points. Proposition~4.4 gives the cubic error bound \(w^3/12\)
+used below when \(\sinh\rho\ge1\). We then pass from the local estimate
+to the whole cone space by Theorem~A.1 and apply Theorem~3.2 to the
+rotation family.
 
 \subsection{Four observations and six chains}
 
@@ -2446,7 +2480,10 @@ b+\delta_1\) by the product inequality. Also
 by the vertex bound at \(z_i\) and the triangle inequality through \(z_i\). This proves the second condition.
 \end{enumerate}
 
-Since \(2\rho \ge \sigma_0\), Corollaries~3.12--3.13 and Proposition~3.15 now give exactly the
+Since \(2\rho\ge\sigma_0\), the quotient metric makes \(\dot Z/J\) a
+length space by Proposition~3.14 of \cite{c14}. The paragraph immediately
+preceding that proposition gives the covering off the apices.
+Corollaries~3.12--3.13 and Proposition~3.15 now give exactly the
 displacement, stabilizer and ball assertions, using \(\sigma /10 = \rho /5\) and \(\sigma /40
 = \rho /20\). Proposition~3.18 of \cite{c14} gives hyperbolicity constant \(600\delta_1 < D\)
 on the quotient. The properness, cocompactness and geodesicity arguments of
@@ -2477,19 +2514,27 @@ the direct-limit argument are analytic.
 \phantomsection
 \addcontentsline{toc}{section}{Author contributions and AI disclosure}
 \section*{Author contributions and AI disclosure}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+{\hyphenpenalty=10000
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.\par}
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{4pt}
+\setlength{\rightskip}{0pt plus 2em}
+\setlength{\itemsep}{1.5pt}
 
 \bibitem{adian}
 S.~I. Adian, \emph{The Burnside Problem and Identities in Groups},
 Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~95,
 Springer, Berlin, 1979. \doi{10.1007/978-3-642-66932-3}.
+
+\bibitem{atkarskaya}
+A.~Atkarskaya,
+\href{https://web.stevens.edu/algebraic/Stevens2025/Abstracts/Abstract_Atkarskaya.pdf}{\emph{\(n\)-Engel groups for large \(n\)}},
+abstract of a talk on joint work with K.~Tent, \emph{Groups, Logic, and
+Computation} (GAGTA), 6--13 June 2025.
 
 \bibitem{c14}
 R.~Coulon, On the geometry of Burnside quotients of torsion free
@@ -2527,6 +2572,10 @@ G.~Havas and M.~R. Vaughan-Lee, \(4\)-Engel groups are locally nilpotent,
 \emph{Internat. J. Algebra Comput.} \textbf{15} (2005), no.~4, 649--682.
 \doi{10.1142/S0218196705002475}.
 
+\bibitem{navas}
+A.~Navas, Groups, orders, and laws, \emph{Groups Geom. Dyn.}
+\textbf{8} (2014), no.~3, 863--882. \doi{10.4171/GGD/251}.
+
 \bibitem{olshanskii}
 A.~Yu. Ol'shanskii, \emph{Geometry of Defining Relations in Groups},
 Mathematics and its Applications (Soviet Series), vol.~70,
@@ -2540,11 +2589,23 @@ Problems in Group Theory.
 The Kourovka Notebook}}, no.~21, Sobolev Institute of Mathematics,
 Novosibirsk, 2026, p.~82.
 
+\bibitem{plotkin12}
+B.~Plotkin,
+\href{https://admjournal.luguniv.edu.ua/index.php/adm/article/viewFile/1107/605\#page=4}{Sergei
+Nikolaevich Chernikov. Memoirs}, \emph{Algebra Discrete Math.}
+\textbf{14} (2012), no.~1, C--H.
+
 \bibitem{rips}
 E.~Rips, \href{https://www.carmin.tv/en/video/free-engel-groups-and-similar-groups}{\emph{Free
 Engel Groups and Similar Groups}},
 unpublished lecture and abstract on joint work with A.~Juh\'asz,
 \emph{Asymptotic Properties of Groups}, 2014. Recording at Carmin.tv.
+
+\bibitem{rips18}
+E.~Rips,
+\href{https://mathematics.huji.ac.il/event/amitsur-symposium-elyiahu-rips-free-engel-groups-joint-work-arye-juhasz}{\emph{Free Engel groups}},
+abstract of a talk on joint work with A.~Juh\'asz, Amitsur Memorial
+Symposium, Hebrew University of Jerusalem, 27 June 2018.
 
 \bibitem{sauers}
 SauersML,
