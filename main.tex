@@ -2511,13 +2511,26 @@ The geometric premises of the affine implications are inputs. The
 proofs for arbitrary groups and actions, the quotient induction and
 the direct-limit argument are analytic.
 
-\phantomsection
-\addcontentsline{toc}{section}{Author contributions and AI disclosure}
-\section*{Author contributions and AI disclosure}
-{\hyphenpenalty=10000
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.\par}
-
 \clearpage
+\phantomsection
+\addcontentsline{toc}{subsection}{Formalization}
+\subsection*{Formalization}
+
+The Stage~1 Lean~4 archive
+(\href{https://doi.org/10.5281/zenodo.25758991}{doi:10.5281/zenodo.25758991})
+contains 42 modules and 492 named declarations, including 343 theorems.
+It proves Lemmas~3.3, 3.5, 5.2 and~5.3 under their local hypotheses.
+Of the other numbered results, 15 are conditional and four are partial.
+Theorem~1.1 and Corollary~1.2 remain open in Lean, as do the geometric
+small cancellation cone quotient and Wilson's theorem for finitely
+generated groups (\texttt{WilsonFG}), used for the simple section.
+
+\phantomsection
+\addcontentsline{toc}{subsection}{Author contributions and AI disclosure}
+\subsection*{Author contributions and AI disclosure}
+{\hyphenpenalty=10000
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.\par}
+
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
@@ -2631,7 +2644,7 @@ of odd exponent, \emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{54}
 \textbf{36} (1991), no.~1, 41--60. \doi{10.1070/IM1991v036n01ABEH001946}.
 
 \bibitem{zeltwo}
-E.~I. Zelmanov, Solution of the restricted Burnside problem for
+E.~I. Zelmanov, A solution of the restricted Burnside problem for
 \(2\)-groups, \emph{Mat. Sb.} \textbf{182} (1991), no.~4, 568--592.
 English translation, \emph{Math. USSR-Sb.} \textbf{72} (1992), no.~2,
 543--565. \doi{10.1070/SM1992v072n02ABEH001272}.

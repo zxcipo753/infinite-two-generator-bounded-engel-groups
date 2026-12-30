@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For n<sub>⋆</sub> = 2<sup>10<sup>36</sup></sup> and every prime p &gt; 2<sup>n<sub>⋆</sub></sup>, we construct an infinite two-generator n<sub>⋆</sub>-Engel group of exponent p with infinitely many conjugacy classes of elements of order p and an infinite finitely generated simple section, and we construct a torsion-free two-generator n<sub>⋆</sub>-Engel group that is not locally nilpotent. This answers Plotkin’s Question 14.70 in the <em>Kourovka Notebook</em>. We take successive small cancellation quotients, imposing finite nilpotent images on subgroups generated far along a commutator orbit. A bound on successive reversals of translation axes allows one Engel index to work at every stage. The geometric input comes from Coulon’s published work of 2014 and 2016. Appendix A proves the numerical bounds needed for the explicit index. The proof uses no unrefereed results from 2025 or 2026.</p><p>The companion script verify.py checks finite examples, algebraic identities and numerical inequalities.</p>",
+  "description": "For n★ = 2^(10^36) and every prime p greater than 2^(n★), we construct an infinite two-generator n★-Engel group of exponent p with infinitely many conjugacy classes of elements of order p and an infinite finitely generated nonabelian simple section. We also construct a torsion-free two-generator n★-Engel group that is not locally nilpotent. This answers Plotkin’s Question 14.70 in the Kourovka Notebook. We take successive small cancellation quotients, imposing finite nilpotent images on subgroups generated far along a commutator orbit. A bound on successive reversals of translation axes allows one Engel index to work at every stage. Appendix A supplies explicit numerical bounds for the cone construction using Coulon’s published geometric results. The Stage 1 Lean 4 formalization proves Lemmas 3.3, 3.5, 5.2 and 5.3 under their local hypotheses and leaves the cone quotient, the infinite sequence, Wilson’s theorem and the main existence claims open.",
   "keywords": [
     "Engel groups",
     "local nilpotence",
@@ -25,9 +25,21 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25758991",
+      "scheme": "doi",
+      "relation": "isVersionOf"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/infinite-two-generator-bounded-engel-groups",
       "scheme": "url",
       "relation": "isSupplementedBy"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
     }
   ]
 }

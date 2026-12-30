@@ -2,7 +2,7 @@
 
 Qian Peng and Peiwei Wu · December 29, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Companion checks](verify.py)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Companion checks](verify.py) · [Zenodo collection](https://doi.org/10.5281/zenodo.25758991)
 
 ## Result
 
@@ -20,19 +20,35 @@ The two-generator assertion applies to the original groups. The proof leaves the
 - Sections 3–8 prove the finite-subgroup and geometric estimates that persist through the quotients.
 - Sections 9–11 bound runs of reversals, establish a common Engel index and pass to the limit. Sections 11.1 and 11.2 give the simple section and the torsion-free example.
 
+## Lean 4 formalization
+
+The companion archive for this revision is `Engel-lean4-stage1-v102.tar.gz`. The [Zenodo collection](https://zenodo.org/records/25758991) links to the latest public deposit. For the exact premises see `SCOPE.md`, the result-by-result links and `gap_index` in `verification.json`, and `logs/statements.log` in the archive.
+
+The 42 modules contain 492 named declarations, including 343 theorems. The local proofs cover Lemmas 3.3, 3.5, 5.2 and 5.3. Fifteen other results are conditional and four are partial. The geometric cone quotient, the construction of the sequence and tower, and Wilson’s theorem for finitely generated groups (`WilsonFG`) remain open in Lean. The formalization therefore gives conditional reductions for Theorem 1.1 and Corollaries 1.2 and 11.2. [The proof guide](OBSTRUCTION.md) explains where the missing geometric arguments enter.
+
 ## Reproducibility
 
-Run the following commands in this directory. The first checks the five listed files against the supplied SHA-256 manifest. The second requires Python 3.8 or newer and uses only the standard library. Leave assertions enabled.
+Run the following commands in this directory. The first checks the five listed files against the supplied SHA-256 manifest. The second requires Python 3.8 or newer and uses only the standard library. The checks also run with Python optimization enabled.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -Bu -W error verify.py
+python3 -I -B -W error verify.py
 ```
 
 The script checks free words, four position classes, finite conjugation maps, overlap patterns and tree examples. It verifies polynomial identities for the Heisenberg calculation, 26 affine implications from the stated geometric bounds and 42 scale inequalities. The geometric hypotheses, induction on the quotients and direct-limit proof require mathematical arguments in the paper.
 
-To rebuild the PDF, run `tectonic main.tex`. The bibliography is included in the source. The manifest refers to the distributed PDF. A local build can have a different checksum.
+With the TeX resources already cached, rebuild the paper with
+
+```sh
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
+```
+
+The bibliography is included in the source. Check the distributed PDF before rebuilding. A different engine or resource bundle can change the checksum.
 
 ## Citation
 
 [CITATION.cff](CITATION.cff) gives the software metadata and the preferred citation for the preprint. Correspondence may be addressed to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
+
+## Author contributions and AI disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

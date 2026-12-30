@@ -2,6 +2,10 @@
 
 This guide follows [the paper](main.pdf) and its [LaTeX source](main.tex). All section and equation numbers below refer to the paper.
 
+## Reading the formalization alongside the proof
+
+The Stage 1 Lean 4 archive proves Lemmas 3.3 and 3.5 for the local groups and Lemmas 5.2 and 5.3 for the local metric data. Its 15 conditional results and four partial results are indexed in `SCOPE.md` and `verification.json`. The `gap_index` there lists the missing inputs. In particular one still needs to construct the cone quotient, establish the marked lifting and overlap estimates, and build the infinite sequence. The argument distinguishing conjugacy classes needs the additional tower hypotheses. The simple section requires `WilsonFG`. Theorem 1.1 and Corollary 1.2 remain open in Lean.
+
 ## Which problem the construction addresses
 
 The required quantifiers are one fixed integer n, followed by all pairs in a single infinite finitely generated group. Arbitrarily long survival of a commutator in a succession of different groups would not decide this. A nontrivial periodic Engel orbit would contradict the law. The construction makes every orbit reach its target in bounded time while allowing the quotient stage needed for a particular pair to depend on the pair.
