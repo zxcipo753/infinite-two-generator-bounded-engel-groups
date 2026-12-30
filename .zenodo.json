@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For n★ = 2^(10^36) and every prime p greater than 2^(n★), we construct an infinite two-generator n★-Engel group of exponent p with infinitely many conjugacy classes of elements of order p and an infinite finitely generated nonabelian simple section. We also construct a torsion-free two-generator n★-Engel group that is not locally nilpotent. This answers Plotkin’s Question 14.70 in the Kourovka Notebook. We take successive small cancellation quotients, imposing finite nilpotent images on subgroups generated far along a commutator orbit. A bound on successive reversals of translation axes allows one Engel index to work at every stage. Appendix A supplies explicit numerical bounds for the cone construction using Coulon’s published geometric results. The Stage 1 Lean 4 formalization proves Lemmas 3.3, 3.5, 5.2 and 5.3 under their local hypotheses and leaves the cone quotient, the infinite sequence, Wilson’s theorem and the main existence claims open.",
+  "description": "There is a positive integer k such that for every sufficiently large prime p the relatively free two-generator k-Engel group of exponent p has an infinite nonabelian simple quotient. The relatively free group has infinitely many conjugacy classes of elements of order p. For the same k we construct two torsion-free two-generator k-Engel groups which are not locally nilpotent. One is perfect and the other has free abelianization of rank two. This answers Plotkin’s Question 14.70 in the Kourovka Notebook. The proof uses successive geometric small cancellation quotients and a uniform bound on reversals of translation axes. Section 2 and Appendix A give explicit bounds. The separate Stage 1 Lean 4 archive covers four local lemmas in the original text. It does not prove the existence theorems or the stronger conclusions in Section 11.",
   "keywords": [
     "Engel groups",
     "local nilpotence",

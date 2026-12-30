@@ -922,9 +922,33 @@ def reversal_tolerances():
     print(len(tests), "affine reversal implications and the accumulated errors passed.")
 
 
+def first_relations():
+    """Compare every cyclic offset on the four oriented axes at small sizes."""
+    for b in range(1, 17):
+        def relation(u, v):
+            U, V = u.upper(), v.upper()
+            return u + "".join(u + v*(4*j-3) + U + V*(4*j-2)
+                               + u + V*(4*j-1) + U + v*(4*j)
+                               for j in range(1, b+1))
+
+        windows = set()
+        for x, y in (("a", "b"), ("b", "a")):
+            r = relation(x, y)
+            require(r.count(x)-r.count(x.upper()) == 1)
+            require(r.count(y) == r.count(y.upper()))
+            require(len(r) == 8*b*b + 6*b + 1 and freely_reduce(2*r) == 2*r)
+            for word in (r, inverse(r)):
+                periodic = word * (2 + 20*b//len(word))
+                for i in range(len(word)):
+                    window = periodic[i:i+20*b]
+                    require(len(window) == 20*b and window not in windows)
+                    windows.add(window)
+    print("Initial exponent sums and oriented periods passed for b = 1 through 16.")
+
+
 def numerical_margins():
     # The fixed sizes up to the cone radius fit in ordinary integers.
-    # The variables below stand for C0, C1/C0, 4^rho/C1, 2^m, and
+    # The variables below stand for C0, C1/C0, ceil(sinh(rho))/C1, 2^m, and
     # a translation length t >= s/100. No enormous power is expanded.
     D = 10**8
     b0 = 10**7*D
@@ -940,7 +964,7 @@ def numerical_margins():
     require(power0 == 10**20 and power1 == 10**34)
     require(power1 < rho and rho >= 10**35)
     require(100000 > 2*105+2)   # C(b) dominates 4*4^(105 b).
-    require(min(power0, power1-power0, 2*rho-power1) > 6000)
+    require(min(power0, power1-power0, rho-power1) > 6000)
     require(2**6000 > 10**50)
     # c >= 10^1018, so m > 6000 too.
     require(3*10**8*H > 6000)
@@ -955,12 +979,12 @@ def numerical_margins():
 
     C0 = X
     C1 = X*Y
-    F = X*Y*Z                 # 4^rho
+    F = X*Y*Z                 # ceil(sinh(rho))
     c = 10**8*F*H
     m = 3*c+12
     A = 10**6*(c+10)*C0
     scale_sum = A+rho+T+c+H
-    ell = 10**120*N**9*scale_sum**2
+    ell = 10**120*N*scale_sum**2
     L = N*ell
     J = H*L                   # 1/epsilon
     P = 10**6*C0*F*J**2+c
@@ -969,8 +993,8 @@ def numerical_margins():
     def B(d):
         return A+100*(c+12)*(d+b0)
 
-    R0 = c**4
-    n = 10*R0+m+c+5
+    R0 = c*C0
+    n = 4*R0+m+c+2
     R = 10**20*N*rho
     M = 10**20*R
 
@@ -1009,12 +1033,15 @@ def numerical_margins():
     gt(s, 10**6*W+10**9*H0, "aligned exchange tolerances")
     gt(s, 10**6*D, "short-length growth")
     gt(U, ell+3*s, "energy budget")
-    gt(2*t*c**3, B(10*t)+1000*D, "initial projection count")
-    gt(R0, 30+4*c**3+53*c, "translation exit count")
-    gt(R0, 110*c, "geometric growth exit count")
-    gt(4*R0, 3*R0+2, "one-step lift count")
-    gt(n-1, 5*R0+m+c, "Engel index")
-    gt(16*c**4, n, "index comparison")
+    gt(t*R0, 4*(B(10*t)+1000*D), "initial projection count")
+    gt(R0, 2*(30+10*c), "translation exit count")
+    gt(R0, 20*c, "geometric growth exit count")
+    gt(3*R0, R0+1+20*c, "one-step lift count")
+    gt(n-1, 4*R0+m+c, "Engel index")
+    gt(8*c*C0, n, "index comparison")
+    b = N*scale_sum**2
+    gt(J, H*(40*T*b+10*D), "initial axis overlap")
+    gt(2*T*b**2, 40*F*J, "initial relation length")
     gt(c, C0+C1+F+H+2*W+2*D+10**6, "input sizes for logarithms")
 
     # The short-chord and orbit estimates of Section 6.2.
@@ -1034,28 +1061,32 @@ def numerical_margins():
     require(20*cap**2+11 < 10**150)
     require(100*(cap+1) < 10**750)
     require(radius > 10**7*10 and 50*10**5 < big*radius)
-    require(600*10**5 < D and 10**30*10**5 <= 2*rho)
+    require(600*10**5 < D and 10**30*10**5 < 2*rho)
     print(len(checks), "scale inequalities and the chord and finite-tree margins passed.")
 
 
 def index_bound():
     # All the inequalities in this function bound binary exponents.
-    # Use c < 2^log_c, 16*c^4 < 2^(4+4*log_c).
+    # e < 11/4 by summing to 1/3! and bounding the rest by a
+    # geometric series of ratio 1/5. Thus ceil(sinh rho) < 2^(3*rho/2).
+    require(8*4*24 + 3*5 < 11*3*24 and 11**2 < 8*4**2)
     rho = 10**35
-    log_c = 2*rho+4072
     require(10**1018 < 2**4072)
-    require(4+4*log_c < 10**36)
-    # For the remaining upper bounds take Q = 2^c. By Section 2.3
-    # c, C0, C1, 4^rho, 1/eta and 4*10^120 are below Q.
-    require(4*10**120 < 2**1000)
-    # L < 4*10^120 * c^6 * Q^40. P = 10^6*C0*4^rho*J^2+c.
-    require(1+6+40 < 50)
-    require(1+50 <= 51 and 1+51 <= 52)
-    require(1+1+1+2*51+1 <= 106)
-    require(106 < 16*1000**3)  # 106c < 16c^4
+    require(3*rho//2 + 4072 + 3 + 10**20 < 10**36)
+    # 2^24 * 4 * 10^120 * c^6 < 2^c for all c >= 10^6.
+    # Check the initial case and compare successive ratios.
+    base = 10**6
+    require(2**24 * 4 * 10**120 * base**6 < 2**base)
+    require((base+1)**6 < 2*base**6)
+    # L < 2^(7c). Each of 1/eta, C0, C1, F and 10^6 is below 2^c.
+    log_L = 2*3 + 1         # 2*m contributes 6*c, the remaining factors < 2^c
+    log_J = log_L + 1       # 1/epsilon = L/eta
+    log_U = 1 + log_J       # U0 = C1/epsilon
+    log_P = 3 + 2*log_J + 1  # three factors, J^2, and the summand c
+    require(log_U == 9 and log_P == 20 and log_P < 4*10**6)
     # Every two steps of the 3/2 growth phase more than double.
-    require(3*3 > 2*2*2 and 2*52+2 < 110)
-    print("Index < 2^(10^36) and prime threshold < 2^(2^(10^36)).")
+    require(3*3 > 2*2*2 and 2*log_U*base+2 < 20*base)
+    print("Index n < 2^(10^36) and prime threshold P < 2^n.")
 
 
 if __name__ == "__main__":
@@ -1071,6 +1102,7 @@ if __name__ == "__main__":
     symbolic_reversals()
     projection_examples()
     reversal_tolerances()
+    first_relations()
     numerical_margins()
     index_bound()
     print("All companion checks passed. The geometric and limit arguments are analytic.")

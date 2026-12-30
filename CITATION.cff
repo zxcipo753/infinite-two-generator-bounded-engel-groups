@@ -1,8 +1,8 @@
-cff-version: 1.2.0
+cff-version: "1.0.3"
 type: software
 message: "Please cite the accompanying preprint when using the verification script or the results of the paper."
 title: "Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/infinite-two-generator-bounded-engel-groups"
 authors:
