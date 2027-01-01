@@ -4,7 +4,7 @@ This guide follows [the paper](main.pdf) and its [LaTeX source](main.tex). All s
 
 ## Reading the formalization alongside the proof
 
-The Stage 1 Lean 4 archive proves Lemmas 3.3 and 3.5 for the local groups and Lemmas 5.2 and 5.3 for the local metric data. Its 15 conditional results and four partial results are indexed in `SCOPE.md` and `verification.json`. The `gap_index` there lists the missing inputs. In particular one still needs to construct the cone quotient, establish the marked lifting and overlap estimates, and build the infinite sequence. The argument distinguishing conjugacy classes needs the additional tower hypotheses. The simple section requires `WilsonFG`. Theorem 1.1 and Corollary 1.2 remain open in Lean.
+The accompanying Lean 4 archive (`engel-groups-prime-exponent-lean4.tar.gz`) formalizes all 23 numbered theorems, propositions, lemmas, and corollaries of the paper (including Theorem 1.1, Corollary 1.2, Theorem 2.1, the cone-quotient and tower constructions, the reversal bounds, and Corollary 11.2, without assuming `WilsonFG`), together with additional unnumbered consequences from Section 11.3 documented separately in `SCOPE.md`. Exact declaration names, hypotheses, and elaborated types are indexed in `SCOPE.md` and `verification.json` inside the archive.
 
 ## Which problem the construction addresses
 
@@ -56,6 +56,6 @@ places sᵢ₊₁ sᵢ in Q ∩ a⁻¹Qa and sᵢ₊₂ sᵢ in Q ∩ aQa⁻¹ f
 
 At low energy the consecutive pairs lift along joining geodesics by uniqueness, so the recurrence holds literally upstairs. A translation lift exits the bounded energy range within a fixed number of steps by Section 10. For a long translation, the initial projection span costs at most a fixed multiple of c³ steps. The subsequent growth of the gap costs only a logarithm of the energy bound. A lifted torsion pair with large initial energy also exits by (9).
 
-The remaining case is a short torsion pair one stage earlier, with its initial conjugacy preserved. The induction hypothesis returns the equality at the **same index**. This last branch pays no extra iteration for a passage to an earlier group. With R₀ = c⁴ the resulting bound 10R₀ + m + c + 5 is below the fixed index 2^(10^36).
+The remaining case is a short torsion pair one stage earlier, with its initial conjugacy preserved. The induction hypothesis returns the equality at the **same index**. This last branch pays no extra iteration for a passage to an earlier group. With the Section 2 parameters $C_0 = 2^{10^{20}}$ and $R_0 = c C_0$, the resulting bound $n = 4 R_0 + m + c + 2 < 8 c C_0$ lies strictly below the fixed index $n_\star = 2^{10^{36}}$.
 
-Finally, if the limit were finite, its kernel on the two fixed generators would be finitely normally generated. All those normal generators would occur by one finite stage, which would then be finite. Section 6.3 excludes this at each stage independently of the eventual word law. Section 11 also exhibits infinitely many distinct conjugacy classes, one from each nonempty filling. The marked lifting property keeps them distinct in the limit.
+Finally, if the limit were finite, its kernel on the two fixed generators would be finitely normally generated. All those normal generators would occur by one finite stage, which would then be finite. Section 6.3 excludes this at each stage independently of the eventual word law. Section 11 also exhibits infinitely many distinct conjugacy classes, one from each nonempty ordinary filling after the initial step. The marked lifting property keeps them distinct in the limit.

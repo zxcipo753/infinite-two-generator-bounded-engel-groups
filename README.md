@@ -1,8 +1,8 @@
 # Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples
 
-Qian Peng and Peiwei Wu · December 29, 2026
+Qian Peng and Peiwei Wu · v1.0.4 · December 29, 2026
 
-[LaTeX source](main.tex) · [Companion checks](verify.py) · [Zenodo collection](https://doi.org/10.5281/zenodo.25758991)
+[LaTeX source](main.tex) · [Companion checks](verify.py) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25758991)
 
 ## Result
 
@@ -22,9 +22,7 @@ Section 2 fixes integers $n<2^{10^{36}}$ and $P<2^n$. The results hold for all $
 
 ## Lean 4 formalization
 
-The [Stage 1 archive](https://zenodo.org/records/25778470/files/Engel-lean4-stage1-v102.tar.gz?download=1) is a separately deposited companion to the [original statements](https://zenodo.org/records/25778470). Its SHA-256 is `73c0a946f42b585132786a3a04b12dbe8ce2c496cf7d5a86242fe983d0c4bcbd`. Its source digest and statement spans refer to that deposit. See `SCOPE.md`, the result map in `verification.json` and `logs/statements.log` in the archive for the exact premises.
-
-The 42 modules contain 492 named declarations, including 343 theorems. The local proofs cover Lemmas 3.3, 3.5, 5.2 and 5.3 under their hypotheses. Of the other original results, 15 are conditional and four are partial. The geometric cone quotient, tower construction and Wilson’s theorem for finitely generated groups (`WilsonFG`) remain open in Lean. The existence theorems rely on the mathematical proof. The sharper parameters, initial filling, simple quotient of the whole group and further consequences in Section 11 are outside the archive. See the [proof guide](OBSTRUCTION.md).
+The separate archive `engel-groups-prime-exponent-lean4.tar.gz` formalizes all 23 numbered theorems, propositions, lemmas, and corollaries in the manuscript (including Theorem 1.1, Corollary 1.2, Theorem 2.1, and Corollary 11.2, without assuming `WilsonFG`). Additional unnumbered consequences from Section 11.3 formalized alongside them are documented in `SCOPE.md` and `verification.json` inside the archive. All 23 numbered theorem, proposition, lemma, and corollary environments are byte-identical to `v1.0.3` (`main.tex` SHA-256 `4e57489a144514be9b5d448ac8b0c962718a2fb6c0b04288d18bbca487264897`). See `SCOPE.md`, `verification.json`, and `logs/statements.log` inside the archive for the declaration map, hypotheses, and offline verification instructions, and see [OBSTRUCTION.md](OBSTRUCTION.md) for the proof overview.
 
 ## Reproducibility
 
