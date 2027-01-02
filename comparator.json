@@ -1,0 +1,33 @@
+{
+  "challenge_module": "EngelChallenge",
+  "solution_module": "EngelSolution",
+  "theorem_names": [
+    "Engel.Bounds.main_result",
+    "Engel.Bounds.all_indices",
+    "Engel.Bounds.radius",
+    "Engel.Bounds.index_lt",
+    "Engel.Bounds.threshold",
+    "Engel.exponent_B",
+    "Engel.lowering",
+    "Engel.Bounds.section_result",
+    "Engel.Bounds.prime_residual_index",
+    "Engel.Bounds.residual_properties",
+    "Engel.diagonal_torsionFree",
+    "Engel.diagonal_law",
+    "Engel.abelianization",
+    "Engel.ordinary_example",
+    "Engel.Bounds.infinite_relations",
+    "Engel.Bounds.diagonal_relations",
+    "Engel.Bounds.residual_relations",
+    "Engel.Bounds.free_relations",
+    "Engel.Bounds.copies_presented",
+    "Engel.Bounds.copies_ordinary",
+    "Engel.Bounds.copies_residual",
+    "Engel.Bounds.copies_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

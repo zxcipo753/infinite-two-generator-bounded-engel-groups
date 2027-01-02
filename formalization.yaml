@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: "Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples"
+  description: "Formalizes the headline bounded Engel group and torsion-free counterexample theorems of Peng and Wu (Theorem 1.1, Corollary 1.2, explicit parameter bounds below 2^(10^36), Corollary 11.2 on the finite residual and common simple quotient without assuming Wilson's theorem, the Section 11.2 torsion-free diagonal group with abelianization Z^2, and Section 11.3 non-finite-presentation and countable kernel-quotient embeddings for finitely presented covers)."
+  url: https://github.com/zxcipo753/infinite-two-generator-bounded-engel-groups
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "Qian Peng and Peiwei Wu grant the MIT License (LICENSE) over this Lean 4 formalization repository branch; Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) covers the companion Zenodo preprint and bundled upstream main.tex."
+
+classification:
+  arxiv: [math.GR, math.GT]
+  msc2020: ["20F45", "20F50", "20F05", "20F67", "20E26"]
+
+sources:
+  - type: paper
+    title: "Infinite Two-Generator Bounded Engel Groups of Prime Exponent and Torsion-Free Counterexamples"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25866952"
+    location: "Zenodo v1.0.4, 29 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25758991; version deposit doi:10.5281/zenodo.25866952 (v1.0.4). Upstream manuscript main.tex at repository https://github.com/zxcipo753/infinite-two-generator-bounded-engel-groups commit ba8d5eca9e0435ece78586755393a5427c75487d (all 23 numbered theorem, proposition, lemma, and corollary statements are byte-identical to v1.0.3). This Palomar submission branch packages standalone EngelChallenge.lean alongside Engel/ and EngelSolution.lean."
+  - type: paper
+    title: "On the geometry of Burnside quotients of torsion free hyperbolic groups"
+    authors: [Rémi Coulon]
+    id: "doi:10.1142/S0218196714500143"
+    location: "Internat. J. Algebra Comput. 24(3), 2014, 251-345 (author text arXiv:1302.6933v2)"
+    relationship: background
+    note: "Geometric small cancellation framework for hyperbolic cone-offs; Appendix A and preferred-path estimates establish explicit constants (D = 10^8, rho >= 10^35) directly in Lean."
+  - type: paper
+    title: "Partial periodic quotients of groups acting on a hyperbolic space"
+    authors: [Rémi Coulon]
+    id: "doi:10.5802/aif.3050"
+    location: "Ann. Inst. Fourier (Grenoble) 66(5), 2016, 1773-1857 (author text arXiv:1311.0855v1)"
+    relationship: background
+    note: "Elementary subgroup structure and invariant bounds for groups acting geometrically on hyperbolic spaces."
+  - type: paper
+    title: "Two-generator conditions for residually finite groups"
+    authors: [John S. Wilson]
+    id: "doi:10.1112/blms/23.3.239"
+    location: "Bull. London Math. Soc. 23(3), 1991, 239-248"
+    relationship: background
+    note: "Wilson's theorem for finitely generated residually finite n-Engel groups is NOT assumed as an axiom; Corollary 11.2 (Engel.Bounds.section_result) instead proves finite index of the finite residual directly via Kostrikin-Zelmanov prime-exponent Lie/sandwich methods (Engel.Bounds.prime_residual_index)."
+  - type: paper
+    title: "Solution of the restricted Burnside problem for groups of odd exponent"
+    authors: [Efim I. Zelmanov]
+    id: "doi:10.1070/IM1991v036n01ABEH001946"
+    location: "Izv. Akad. Nauk SSSR Ser. Mat. 54(1), 1990, 42-59 (English transl. Math. USSR-Izv. 36(1), 1991, 41-60)"
+    relationship: background
+    note: "Restricted Burnside Lie-algebra and sandwich-ideal method motivating the prime-exponent finite-residual bound for two-generator groups of prime exponent p > 5."
+  - type: paper
+    title: "The SQ-universality of hyperbolic groups"
+    authors: [Alexander Yu. Ol'shanskii]
+    id: "doi:10.1070/SM1995v186n08ABEH000063"
+    location: "Sb. Math. 186(8), 1995, 1199-1211"
+    relationship: background
+    note: "Normal subgroup extension background for non-elementary hyperbolic quotients; Engel.Bounds.copies_* proves the targeted countable kernel-quotient embeddings via explicit free-product and lamp extensions."
+  - type: paper
+    title: "On locally graded n-Engel and positively n-Engel groups"
+    authors: [Beata Bajorska, Olga Macedońska]
+    id: "doi:10.5486/PMD.2009.4158"
+    location: "Publ. Math. Debrecen 74(3-4), 2009, 249-256"
+    relationship: background
+    note: "Question 2 on infinite finitely generated simple bounded Engel groups of prime exponent answered by the simple quotient in Theorem 1.1 and Corollary 11.2."
+  - type: paper
+    title: "Engel groups"
+    authors: [Gunnar Traustason]
+    id: "doi:10.1017/CBO9780511842474.016"
+    location: "Groups St Andrews 2009 in Bath, Vol. 2, LMS Lecture Note Ser. 388, Cambridge Univ. Press, 2011, 520-550"
+    relationship: background
+    note: "Survey and Theorem 4.1 background on passing to simple sections of bounded Engel groups."
+  - type: paper
+    title: "Amenable groups without finitely presented amenable covers"
+    authors: [Mustafa Gökhan Benli, Rostislav Grigorchuk, Pierre de la Harpe]
+    id: "doi:10.1007/s13373-013-0031-5"
+    location: "Bull. Math. Sci. 3, 2013, 73-131"
+    relationship: background
+    note: "Marked-group covering argument (Prop. 3.3) underlying the non-finite-presentation and finitely presented cover results of Section 11.3."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Upstream Engel proof development (403 modules, 2,794 explicit declarations, pinned Lean 4.35.0 and mathlib4 commit 56a005855ea17e0b0958f73ec801ae140b0a1679) compiled under lake --wfail build, replayed with leanchecker/leanchecker-paranoid, and verified with nanoda_bin. Standalone EngelChallenge.lean, EngelSolution.lean, comparator.json, and formalization.yaml were statically verified against the elaborated declaration logs and preflight checks prior to cloud CI verification."
+
+scope:
+  included: "22 targets covering the paper's headline results and Section 11 consequences: Engel.Bounds.main_result (Theorem 1.1 and Corollary 1.2), Engel.Bounds.all_indices (effectiveness for all k >= n F and primes p > P F), Engel.Bounds.radius, Engel.Bounds.index_lt, and Engel.Bounds.threshold (Section 2.2-2.3 explicit bounds n F < 2^(10^36) and P F < 2^(n F)), Engel.exponent_B and Engel.lowering (Section 1 exponent and natural surjections B(k, p) ->* B(n, p)), Engel.Bounds.section_result (Corollary 11.2 finite residual index and surjective restriction onto the simple quotient), Engel.Bounds.prime_residual_index (Section 11.1 two-generator prime-exponent p > 5 finite-residual index theorem), Engel.Bounds.residual_properties (Section 11.1 finite generation and absence of proper finite-index subgroups of residual (B k p)), Engel.diagonal_torsionFree, Engel.diagonal_law, Engel.abelianization, and Engel.ordinary_example (Section 11.2 torsion-free k-Engel group Diagonal k with abelianization Z^2), Engel.Bounds.infinite_relations, Engel.Bounds.diagonal_relations, Engel.Bounds.residual_relations, and Engel.Bounds.free_relations (Section 11.3 non-finite-presentation), and Engel.Bounds.copies_presented, Engel.Bounds.copies_ordinary, Engel.Bounds.copies_residual, and Engel.Bounds.copies_free (Section 11.3 KernelCopies countable-group embeddings into K/L for finitely presented covers)."
+  conventions: "Right-iterated Engel words e x y 0 = x and e x y (i + 1) = (e x y i)^(-1) * y^(-1) * e x y i * y; two generators indexed by Bool; Words := FreeGroup Bool; B k p := PresentedGroup (rels k p); F := Nat.ceil (Real.sinh (10^35)). Engel.Bounds.main_result establishes existence of 0 < k < 2^(10^36), the perfect torsion-free two-generator k-Engel non-locally-nilpotent group H, and for every prime p > 2^k infinitude, exponent p, infinitely many order-p conjugacy classes in B(k, p), and an infinite nonabelian simple perfect k-Engel quotient generated by the two marks. EngelChallenge.lean uses self-contained definitions with Mathlib imports only and sorry-stubbed target theorems; full proofs live in Engel/ and EngelSolution.lean."
+  excluded: "Intermediate numbered geometric and algebraic building blocks proved inside Engel/ (Theorem 2.1 cone quotient, Lemmas 3.3-3.5, Lemmas 4.1-4.2, Proposition 4.4, Lemma 4.5, Lemmas 5.2-5.3, Proposition 5.4, Propositions 6.1-6.2, Lemmas 6.3-6.5, Lemma 7.1, Proposition 7.2, Proposition 10.1, Proposition 11.1, as well as MarkedSequence-indexed targets Engel.Bounds.perfect_all_primes, Engel.Bounds.series_relations, Engel.Bounds.copies_limit, Engel.Bounds.copies_perfect, and composite-exponent Engel.composite) are omitted from EngelChallenge.lean to keep the Challenge interface free of internal geometric-stage structures and well within the 1,000-line / 300-line envelope. Inside Engel/, four intermediate prose arguments in Section 7 (full parametrized subdivided tree and arbitrary paths in equations (20) and (21)) and Appendix A (six-chain comparison, bypassed by the direct preferred-path proof of Theorem 2.1) are partially formalized or replaced by alternative proofs. The least failing Engel index and finite presentation of the simple quotient remain open."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "EngelChallenge.lean exports 22 headline theorems covering Theorem 1.1, Corollary 1.2, Section 2.3 numerical bounds, Corollary 11.2, Section 11.2 Diagonal k, and Section 11.3 cover/kernel-copy results; intermediate geometric stages (Theorem 2.1, Sections 3-10, Prop. 11.1) and MarkedSequence-dependent targets (perfect_all_primes, series_relations, copies_limit, copies_perfect) stay in Engel/ and EngelSolution.lean."
+  - "Engel.ordinary_example takes (forall p, p.Prime -> P < p -> Infinite (B k p)) explicitly as a hypothesis (discharged for P = P F and k >= n F by Engel.Bounds.all_indices); Engel.Bounds.copies_residual takes (residual (B k p)).FiniteIndex explicitly (discharged for p > P F by Engel.Bounds.section_result)."
+  - "Within Engel/, all 23 numbered results in the manuscript are proved, while four unnumbered intermediate prose details in Section 7 (subdivided tree / grid equations (20)-(21)) and Appendix A (six-chain collapse) are bypassed by direct alternative proofs."
